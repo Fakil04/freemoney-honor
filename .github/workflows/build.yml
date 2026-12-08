@@ -1,0 +1,21 @@
+name: Build APK for Honor X6
+on: [workflow_dispatch, push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.0'
+          channel: 'stable'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install flet
+      - run: flet build apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreeMoney-HonorX6
+          path: build/apk/*.apk
