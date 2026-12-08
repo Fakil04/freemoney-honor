@@ -16,7 +16,11 @@ METHODS = ["Карта", "Наличные", "ЕРИП", "Перевод"]
 
 
 def get_db():
-    base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
+    base = (
+        os.environ.get("FLET_APP_STORAGE_DATA")
+        or os.environ.get("LOCALAPPDATA")
+        or os.path.abspath(".")
+    )
     folder = os.path.join(base, "FreeMoneyFlet")
     os.makedirs(folder, exist_ok=True)
     conn = sqlite3.connect(os.path.join(folder, "freemoney.db"), check_same_thread=False)
@@ -26,7 +30,7 @@ def get_db():
         "category TEXT, amount REAL, method TEXT, comment TEXT, synced INTEGER DEFAULT 0)"
     )
     conn.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)")
-    conn.execute("INSERT OR IGNORE INTO settings VALUES ('server_url', 'http://192.168.1.100:5000')")
+    conn.execute("INSERT OR IGNORE INTO settings VALUES ('server_url', 'http://192.168.91.141:5000')")
     conn.commit()
     return conn
 
